@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamad Ullah Wafai | Full-Stack Developer & Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --thunder-yellow: #FACC15;
+            --bg-dark: #000000;
+            --card-bg: #0A0A0A;
+        }
+
+        * { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+        }
+
+        .glow-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.15) 0%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography & Buttons */
+        .hero-title { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+        .highlight { color: var(--thunder-yellow); }
+        
+        .btn-thunder { 
+            border: 1px solid white; 
+            padding: 12px 30px; 
+            border-radius: 4px; 
+            font-size: 11px; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            transition: 0.3s; 
+            background: transparent; 
+            color: white; 
+            cursor: pointer; 
+        }
+        .btn-thunder:hover { background: white; color: black; }
+/* Desktop Navbar Styles (Basic) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #050505;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+/* Mobile Hamburger Style */
+.hamburger {
+    display: none; /* Desktop par chupa diya */
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bar {
+    width: 25px;
+    height: 2px;
+    background-color: var(--thunder-yellow);
+    transition: 0.4s;
+}
+
+/* MOBILE VIEW (Media Query) */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex; /* Mobile par dikhega */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: -100%; /* Shuru mein screen se bahar */
+        width: 100%;
+        height: 100vh;
+        background: rgba(5, 5, 5, 0.95);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+    }
+
+    .nav-links.active {
+        right: 0; /* Click karne par andar aayega */
+    }
+
+    /* Hamburger Animation to 'X' */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+        /* Slider Animations */
+        .slide { display: none; animation: slideUpFade 0.7s ease-out; }
+        .slide.active { display: block; }
+        
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slider-img-frame {
+            max-width: 550px;
+            aspect-ratio: 16/9;
+            margin: 0 auto 2.5rem;
+            background: #0F0F0F;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .slider-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            opacity: 0.9;
+        }
+
+        .slider-dots { display: flex; gap: 10px; justify-content: center; margin-top: 25px; }
+        .s-dot { width: 6px; height: 6px; background: #333; border-radius: 50%; transition: 0.4s; cursor: pointer; }
+        .s-dot.active { 
+            background: var(--thunder-yellow); 
+            transform: scale(1.4); 
+            box-shadow: 0 0 8px var(--thunder-yellow);
+        }
+
+        /* Compact Service Carousel Styling */
+        .swiper { width: 100%; padding-bottom: 50px; }
+        
+        .thunder-card { 
+            background: var(--card-bg); 
+            border: 1px solid #1A1A1A; 
+            border-radius: 12px; 
+            padding: 25px; 
+            height: 280px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative; 
+            transition: 0.4s; 
+        }
+
+        .thunder-card::after { 
+            content: ''; position: absolute; top: 0; right: 0; width: 25px; height: 25px; 
+            background: var(--thunder-yellow); clip-path: polygon(100% 0, 0 0, 100% 100%); 
+        }
+
+        .thunder-card:hover { border-color: var(--thunder-yellow); transform: translateY(-8px); background: #0f0f0f; }
+        
+        .swiper-pagination-bullet { background: #333 !important; opacity: 1 !important; }
+        .swiper-pagination-bullet-active { background: var(--thunder-yellow) !important; }
+
+        /* Optimization Box Styling */
+        .opt-box {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid #1A1A1A;
+            border-radius: 20px;
+            padding: 30px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .opt-box::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 45px; height: 18px;
+            background: #222; border-radius: 0 0 0 15px; transition: 0.5s;
+        }
+
+        .opt-box:hover { border-color: var(--thunder-yellow); transform: scale(1.02); }
+        .opt-box:hover::before { background: var(--thunder-yellow); }
+
+        .opt-icon { font-size: 2.2rem; color: #333; transition: 0.5s; }
+        .opt-box:hover .opt-icon { color: var(--thunder-yellow); transform: rotate(-10deg); }
+
+        /* VALUE ADDED FEATURES ANIMATIONS */
+        @keyframes logoPop {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideInFeature {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-logo-pop { animation: logoPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .feature-item { animation: slideInFeature 0.8s ease-out forwards; opacity: 0; }
+        
+        /* Pause animations until scroll */
+        .feature-item, .animate-logo-pop { animation-play-state: paused; }
+        .animate-start .feature-item, .animate-start .animate-logo-pop { animation-play-state: running; }
+
+        /* NEW CIRCULAR WORKFLOW STYLES */
+        .workflow-node {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            transition: all 0.5s ease;
+        }
+        .node-circle {
+            width: 70px;
+            height: 70px;
+            background: #0A0A0A;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--thunder-yellow);
+            margin-bottom: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .workflow-node:hover .node-circle {
+            border-color: var(--thunder-yellow);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
+        }
+        .workflow-node span {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #888;
+            text-align: center;
+            max-width: 100px;
+        }
+        @keyframes spin-custom { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spin-custom 15s linear infinite; }
+        .animate-spin-reverse { animation: spin-custom 25s linear infinite reverse; }
+
+        /* --- NEW PROJECTS MARQUEE STYLES --- */
+        .project-marquee-container {
+            overflow: hidden;
+            padding: 40px 0;
+            background: #030303;
+            white-space: nowrap;
+            position: relative;
+        }
+        .project-track {
+            display: inline-flex;
+            gap: 30px;
+            animation: marquee 30s linear infinite;
+        }
+        .project-track:hover { animation-play-state: paused; }
+        
+        .project-item {
+            width: 320px;
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .project-item:hover {
+            border-color: var(--thunder-yellow);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(250, 204, 21, 0.1);
+        }
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: 0.4s;
+        }
+        .project-item:hover .project-img { filter: grayscale(0%); }
+        .project-info { padding: 20px; }
+        .project-info h4 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 5px; text-transform: uppercase; }
+        .project-info p { font-size: 11px; color: #666; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+:root {
+    --thunder-yellow: #ffdb11; /* Jo aapne use kiya hai */
+}
+
+.faq-item {
+    border-bottom: 1px solid #222;
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 25px 15px;
+    background: none;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.faq-question:hover {
+    color: var(--thunder-yellow);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: #0f0f0f;
+    border-radius: 8px;
+}
+
+.faq-answer p {
+    padding: 20px;
+    color: #aaa;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.arrow-icon {
+    font-style: normal;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+    color: var(--thunder-yellow);
+}
+
+/* Active State */
+.faq-item.active .faq-answer {
+    max-height: 200px; /* Adjust based on content */
+}
+
+.faq-item.active .arrow-icon {
+    transform: rotate(45deg); /* Cross icon effect */
+}
+.testimonial-wrapper {
+    width: 100%;
+    display: flex;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    animation: scrollTestimonials 30s linear infinite;
+    width: max-content;
+}
+
+/* Scroll Animation */
+@keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-350px * 3 - 90px)); } /* Adjust based on card width + gap */
+}
+
+.t-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 40px 30px;
+    width: 350px;
+    border-radius: 15px;
+    position: relative;
+    transition: 0.4s ease;
+}
+
+.t-card:hover {
+    border-color: var(--thunder-yellow);
+    background: #151515;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255, 219, 17, 0.05);
+}
+
+.quote-icon {
+    font-family: serif;
+    font-size: 4rem;
+    color: var(--thunder-yellow);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+}
+
+.t-text {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.t-author {
+    display: flex;
+    flex-direction: column;
+}
+
+.t-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.t-brand {
+    color: var(--thunder-yellow);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Pause animation on hover */
+.testimonial-wrapper:hover .testimonial-track {
+    animation-play-state: paused;
+}
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    color: #555;
+    pointer-events: none;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Floating Label Animation */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -12px;
+    font-size: 0.8rem;
+    color: var(--thunder-yellow);
+    letter-spacing: 1px;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-bottom-color: var(--thunder-yellow);
+}
+
+.submit-btn {
+    background: var(--thunder-yellow);
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s;
+    border-radius: 4px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 219, 17, 0.2);
+}
+
+.submit-btn svg {
+    transition: 0.4s;
+}
+
+.submit-btn:hover svg {
+    transform: translateX(5px) translateY(-5px);
+}
+.mini-footer {
+    padding: 40px 20px;
+    background: #050505;
+    border-top: 1px solid #111;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.copyright {
+    color: #555;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.f-icon-link {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: #0f0f0f;
+    border: 1px solid #222;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.f-icon-link i {
+    font-size: 1.1rem;
+}
+
+/* Hover Effect */
+.f-icon-link:hover {
+    color: var(--thunder-yellow);
+    border-color: var(--thunder-yellow);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 219, 17, 0.2);
+    background: #111;
+}
+
+/* Tooltip Logic */
+.tooltip {
+    position: absolute;
+    bottom: 50px;
+    background: var(--thunder-yellow);
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    transform: translateY(10px);
+}
+
+.f-icon-link:hover .tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+}
+.main-footer {
+    background: #050505;
+    padding: 80px 20px 30px;
+    border-top: 1px solid #111;
+    color: #fff;
+}
+
+.footer-top {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-brand {
+    max-width: 300px;
+}
+
+.f-logo {
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.f-logo span {
+    color: var(--thunder-yellow);
+    font-weight: 300;
+}
+
+.footer-brand p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 80px;
+}
+
+.link-group h4 {
+    color: var(--thunder-yellow);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.link-group a {
+    display: block;
+    color: #888;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.link-group a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.f-social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.s-icon {
+    width: 40px;
+    height: 40px;
+    background: #0f0f0f;
+    border: 1px solid #222;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    transition: 0.4s;
+    text-decoration: none;
+}
+
+.s-icon:hover {
+    background: var(--thunder-yellow);
+    color: #000;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 219, 17, 0.3);
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #444;
+    font-size: 0.8rem;
+}
+
+.motto {
+    color: #666;
+    font-style: italic;
+    margin-left: 10px;
+}
+
+.scroll-btn {
+    background: transparent;
+    border: 1px solid #222;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.scroll-btn:hover {
+    border-color: var(--thunder-yellow);
+    color: var(--thunder-yellow);
+}
+
+@media (max-width: 768px) {
+    .footer-top { flex-direction: column; }
+    .footer-links { gap: 40px; }
+}
+/* --- MOBILE RESPONSIVE SYSTEM START --- */
+@media (max-width: 768px) {
+    
+    /* Global Adjustments */
+    body {
+        overflow-x: hidden; /* Horizontal scroll khatam karne ke liye */
+    }
+
+    section {
+        padding: 50px 15px !important; /* Mobile par padding kam rakhi */
+    }
+
+    /* Headings */
+    h1 { font-size: 2.2rem !important; line-height: 1.2 !important; }
+    h2 { font-size: 1.8rem !important; letter-spacing: 2px !important; }
+
+    /* Client Views / Testimonials */
+    .testimonial-track {
+        gap: 15px !important;
+        animation-duration: 20s !important; /* Choti screen par speed thodi fast */
+    }
+    .t-card {
+        width: 280px !important; /* Card size mobile ke liye perfect kiya */
+        padding: 25px 15px !important;
+    }
+
+    /* FAQ Section */
+    .faq-container {
+        width: 100% !important;
+    }
+    .faq-question {
+        font-size: 0.95rem !important;
+        padding: 15px 10px !important;
+    }
+
+    /* Social Presence Grid */
+    .social-grid {
+        grid-template-columns: 1fr !important; /* 3 cards ki jagah 1 card per row */
+        gap: 20px !important;
+    }
+
+    /* Contact Section */
+    .contact-container {
+        grid-template-columns: 1fr !important; /* Left info aur right form ko upar niche kiya */
+        gap: 40px !important;
+    }
+    .contact-info {
+        text-align: center;
+    }
+    .luxury-form {
+        padding: 0 !important;
+    }
+
+    /* Footer Optimization */
+    .footer-top {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 30px !important;
+    }
+    .footer-links {
+        flex-direction: column !important;
+        gap: 25px !important;
+        align-items: center;
+    }
+    .footer-bottom {
+        flex-direction: column-reverse !important; /* Copyright ko niche kiya */
+        gap: 20px !important;
+        text-align: center;
+    }
+
+    /* Buttons */
+    .submit-btn {
+        width: 100%; /* Mobile par full width button behtar lagta hai */
+        justify-content: center;
+    }
+}
+/* --- MOBILE RESPONSIVE SYSTEM END --- */
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="glow-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center px-6 md:px-12 py-8 fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md">
+        <div class="text-xl font-bold tracking-tighter uppercase">Hamad-<span class="highlight">Ullah</span></div>
+        <div class="hidden md:flex gap-8 items-center">
+           <a href="#features-showcase" class="text-[10px] uppercase tracking-widest text-gray-400 hover:text-white transition">feature</a>
+            <a href="#services" class="text-[10px] uppercase tracking-widest text-gray-400 hover:text-white transition">Services</a>
+            <a href="#optimization" class="text-[10px] uppercase tracking-widest text-gray-400 hover:text-white transition">Optimization</a>
+             <a href="#contact" class="text-[10px] uppercase tracking-widest text-gray-400 hover:text-white transition">contact</a>
+        </div>
+    </nav>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Hamad<span>Ullah</span></div>
+    
+    <!-- Hamburger Icon -->
+    <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <!-- Menu Links -->
+    <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#Servicest">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#optimization">Optimization</a></li>
+    </ul>
+</nav>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-12 max-w-7xl mx-auto pt-20">
+        <h1 class="hero-title">
+The Fusion of Logic & <br><span class="highlight">Digital</span> Experiences
+        </h1>
+        <p class="text-gray-400 mt-6 max-w-xl text-base font-light leading-relaxed">
+           I am Hamad Ullah Wafai, a <span class="highlight"> Full-Stack Developer and UI/UX</span> Designer who believes that a website should be more than just code—it should be a high-performance digital experience. With a core focus on Frontend Development, WordPress, and UI/UX Design, I bridge the gap between<span class="highlight"> technical scalability and premium brand identity.</span>
+            
+        </p>
+        <div class="mt-10">
+            
+        </div>
+    </section>
+
+    <!-- AUTO SLIDER SECTION -->
+    <section class="pb-32 px-6 md:px-12 max-w-7xl mx-auto text-center">
+        <div id="autoSlider">
+            <div class="slide active">
+                <div class="slider-img-frame"><img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&w=800" alt="Data Insights"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Energy Management <span class="highlight">Insights Platform</span></h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm">Automated ecosystem optimization through configuration adjustments and data-driven changes.</p>
+            </div>
+            <div class="slide">
+                <div class="slider-img-frame"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800" alt="Ecommerce"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Premium <span class="highlight">E-Commerce</span> Architecture</h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm">Developing high-performance online stores combining aesthetic luxury with robust functionality.</p>
+            </div>
+            <div class="slide">
+                <div class="slider-img-frame"><img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800" alt="UI Design"></div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Strategic <span class="highlight">UI/UX Layouts</span></h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm">Focusing on user flow and conversion-centric design to ensure digital dominance.</p>
+            </div>
+            <div class="slider-dots" id="dotsWrapper"></div>
+        </div>
+    </section>
+
+    <!-- MOVING SERVICES SECTION -->
+    <section id="services" class="py-24 border-t border-white/5 bg-white/[0.01]">
+        <div class="px-6 md:px-12 max-w-7xl mx-auto mb-12">
+            <h2 class="text-2xl font-bold italic uppercase tracking-widest">Core <span class="highlight">Capabilities</span></h2>
+            <p class="text-gray-500 text-sm mt-2">Scalable solutions tailored for modern digital websites.</p>
+        </div>
+
+        <div class="swiper mySwiper px-6 md:px-12">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">Frontend Engineering</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">Crafting pixel-perfect, world-class user journeys. I specialize in building highly responsive and performant interfaces using React and Next.js, ensuring every interaction is seamless and aesthetically superior.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-solid fa-code"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">WordPress Mastery</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">Building high-security custom solutions and heavy-duty WooCommerce stores tailored for high-volume traffic and seamless performance.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-brands fa-wordpress"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">UI/UX Strategy</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">My design philosophy is rooted in the belief that a digital product should be as intuitive as it is beautiful. I develop comprehensive UI/UX strategies—starting from minimalist wireframes to high-fidelity interactive prototypes—that transform complex brand visions into "scroll-stopping" realities. Every project is a meticulous balance of premium aesthetics and absolute functional clarity.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-solid fa-bezier-curve"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">Brand Identity</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">My approach to Brand Identity is rooted in precision and consistency. By merging high-performance specifications with a minimalist aesthetic, I build identities that are not only visually stunning but are also engineered to scale alongside your business.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">Full-Stack Logic</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">Drawing from my experience building single-page stores with cart functionality, I write clean, optimized JavaScript logic to handle price updates, product states, and order sequences in real-time.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-solid fa-layer-group"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="thunder-card">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 uppercase tracking-tighter">SEO Optimization</h3>
+                            <p class="text-gray-400 text-[11px] leading-relaxed">I implement pixel-perfect meta-tagging, optimized header hierarchies (H1-H6), and semantic HTML to ensure your brand's core message—whether it's  or your personal portfolio—ranks for the right audience.</p>
+                        </div>
+                        <div class="text-3xl highlight"><i class="fa-solid fa-bolt"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+   <section id="features-showcase" class="py-24 relative overflow-hidden border-t border-white/5 bg-black">
+        <div class="px-6 md:px-12 max-w-7xl mx-auto text-center mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold uppercase tracking-tighter">
+                Strategic <span class="highlight">Value</span> & Assets
+            </h2>
+            <p class="text-gray-500 mt-4 text-sm max-w-2xl mx-auto">
+                Beyond standard development, I integrate advanced features designed to scale your business 
+                intelligence and operational efficiency through custom-engineered logic.
+            </p>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto min-h-[600px] flex items-center justify-center">
+            
+            <!-- Center Logo (W) -->
+            <div class="relative z-10 w-32 h-32 md:w-44 md:h-44 border-2 border-yellow-400 rounded-full flex items-center justify-center bg-black shadow-[0_0_50px_rgba(250,204,21,0.2)] animate-logo-pop">
+                <span class="text-6xl md:text-8xl font-bold highlight italic">W</span>
+                <div class="absolute inset-0 border border-white/10 rounded-full scale-125"></div>
+                <div class="absolute inset-0 border border-white/5 rounded-full scale-150"></div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="absolute inset-0 w-full h-full pointer-events-none text-[9px] md:text-[11px] font-medium uppercase tracking-widest text-gray-300">
+                
+                <!-- Left Side -->
+                <div class="feature-item absolute top-[10%] left-[2%] md:left-[10%] flex items-center gap-4 translate-x-[-100px]">
+                    <div class="text-right">
+                        <span class="block text-white font-bold mb-1">Cross-Platform</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Development to eliminate fragmentation, ensuring that the UI/UX strategy</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                </div>
+
+                <div class="feature-item absolute top-[45%] left-[0%] md:left-[5%] flex items-center gap-4 translate-x-[-100px]" style="animation-delay: 0.4s;">
+                    <div class="text-right">
+                        <span class="block text-white font-bold mb-1">Anticipatory UX Design</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Leveraging advanced designs to anticipate user behavior and system requirements.</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                </div>
+
+                <div class="feature-item absolute bottom-[10%] left-[2%] md:left-[10%] flex items-center gap-4 translate-x-[-100px]" style="animation-delay: 0.8s;">
+                    <div class="text-right">
+                        <span class="block text-white font-bold mb-1">Integrated Data Analytics</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Custom dashboards providing real-time visibility into mission-critical KPIs.</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                </div>
+
+                <!-- Right Side -->
+                <div class="feature-item absolute top-[10%] right-[2%] md:right-[10%] flex items-center gap-4 translate-x-[100px]" style="animation-delay: 0.2s;">
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                    <div class="text-left">
+                        <span class="block text-white font-bold mb-1">Dynamic Design Logic</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Predictive patterns to identify potential friction points before they occur</span>
+                    </div>
+                </div>
+
+                <div class="feature-item absolute top-[45%] right-[0%] md:right-[5%] flex items-center gap-4 translate-x-[100px]" style="animation-delay: 0.6s;">
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                    <div class="text-left">
+                        <span class="block text-white font-bold mb-1">Autonomous Task Automation</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Eliminating manual overhead through sophisticated background processing and cron logos.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item absolute bottom-[10%] right-[2%] md:right-[10%] flex items-center gap-4 translate-x-[100px]" style="animation-delay: 1s;">
+                    <i class="fa-solid fa-circle-check highlight text-xl"></i>
+                    <div class="text-left">
+                        <span class="block text-white font-bold mb-1">Self-Optimizing Ecosystem</span>
+                        <span class="normal-case text-gray-500 max-w-[180px] block leading-tight">Continuous performance tuning based on live traffic patterns and server load.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPTIMIZATION ENGINE SECTION -->
+    <section id="optimization" class="py-24 border-t border-white/5">
+        <div class="px-6 md:px-12 max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-3xl font-bold uppercase tracking-tighter">Web <span class="highlight">Optimization</span> Engine</h2>
+            <p class="text-gray-500 mt-3 text-sm">Ensuring peak performance across the entire technical stack.</p>
+        </div>
+
+        <div class="px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="opt-box">
+                <div>
+                    <h4 class="text-lg font-bold text-gray-200">Server Dynamics</h4>
+                    <p class="text-gray-500 text-xs mt-3 leading-relaxed">High-speed server-side rendering and efficient API handling for zero lag.</p>
+                </div>
+                <div class="opt-icon"><i class="fa-solid fa-server"></i></div>
+            </div>
+            <div class="opt-box">
+                <div>
+                    <h4 class="text-lg font-bold text-gray-200">Cloud Scaling</h4>
+                    <p class="text-gray-500 text-xs mt-3 leading-relaxed">Elastic infrastructure that grows with your traffic, maintaining stability.</p>
+                </div>
+                <div class="opt-icon"><i class="fa-solid fa-cloud-bolt"></i></div>
+            </div>
+            <div class="opt-box">
+                <div>
+                    <h4 class="text-lg font-bold text-gray-200">Security Layer</h4>
+                    <p class="text-gray-500 text-xs mt-3 leading-relaxed">Advanced encryption and DDoS protection to keep data safe.</p>
+                </div>
+                <div class="opt-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT LIFECYCLE SECTION -->
+    <section class="py-32 relative overflow-hidden bg-[#050505] border-t border-white/5">
+        <div class="px-6 md:px-12 max-w-7xl mx-auto text-center mb-20">
+            <h2 class="text-3xl font-bold uppercase tracking-tighter">Project <span class="highlight">Lifecycle</span> Architecture</h2>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto h-[600px] flex items-center justify-center">
+            <!-- Center W Logo -->
+            <div class="relative z-10 w-40 h-40 md:w-52 md:h-52 border-2 border-yellow-400/40 rounded-full flex items-center justify-center bg-black shadow-[0_0_60px_rgba(250,204,21,0.15)]">
+                <span class="text-7xl md:text-8xl highlight italic font-bold">W</span>
+                <div class="absolute inset-0 border border-white/10 rounded-full scale-125 animate-spin-slow"></div>
+                <div class="absolute inset-0 border border-yellow-400/5 rounded-full scale-150 animate-spin-reverse"></div>
+            </div>
+
+            <!-- Lifecycle Nodes -->
+            <div class="absolute inset-0 w-full h-full">
+                <!-- 1: Visualization -->
+                <div class="workflow-node" style="top: 0%; left: 50%; transform: translateX(-50%);">
+                    <div class="node-circle"><i class="fa-solid fa-eye"></i></div>
+                    <span>Visualization</span>
+                </div>
+                <!-- 2: Analysis -->
+                <div class="workflow-node" style="top: 22%; right: 5%;">
+                    <div class="node-circle"><i class="fa-solid fa-chart-simple"></i></div>
+                    <span>UX Analysis</span>
+                </div>
+                <!-- 3: Optimization -->
+                <div class="workflow-node" style="bottom: 22%; right: 5%;">
+                    <div class="node-circle"><i class="fa-solid fa-gauge-high"></i></div>
+                    <span>Optimization</span>
+                </div>
+                <!-- 4: Automated Actions -->
+                <div class="workflow-node" style="bottom: 0%; left: 50%; transform: translateX(-50%);">
+                    <div class="node-circle"><i class="fa-solid fa-robot"></i></div>
+                    <span>Automated Actions</span>
+                </div>
+                <!-- 5: Data Collection -->
+                <div class="workflow-node" style="bottom: 22%; left: 5%;">
+                    <div class="node-circle"><i class="fa-solid fa-database"></i></div>
+                    <span>Data Logic</span>
+                </div>
+                <!-- 6: User Actions -->
+                <div class="workflow-node" style="top: 22%; left: 5%;">
+                    <div class="node-circle"><i class="fa-solid fa-fingerprint"></i></div>
+                    <span>User Interface</span>
+                </div>
+            </div>
+
+            <!-- Background Circular Path (SVG) -->
+            <svg class="absolute w-[450px] h-[450px] md:w-[500px] md:h-[500px] opacity-10 pointer-events-none" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="2 2"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- NEW FEATURED PROJECTS SECTION (Side Movement) -->
+    <section class="py-24 border-t border-white/5 bg-black overflow-hidden">
+        <div class="px-6 md:px-12 max-w-7xl mx-auto mb-12">
+            <h2 class="text-2xl font-bold uppercase tracking-widest">Recent <span class="highlight">Deployments</span></h2>
+            <p class="text-gray-500 text-sm mt-2">Selected works from my full-stack and design portfolio.</p>
+        </div>
+
+        <div class="project-marquee-container">
+            <div class="project-track">
+                <!-- Project 1 -->
+                <a href="https://yourlink1.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400" class="project-img" alt="P1">
+                    <div class="project-info">
+                        <h4>Amada Perfumes</h4>
+                        <p>Luxury E-commerce & Brand Identity</p>
+                    </div>
+                </a>
+                <!-- Project 2 -->
+                <a href="https://yourlink2.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400" class="project-img" alt="P2">
+                    <div class="project-info">
+                        <h4>SaaS Dashboard</h4>
+                        <p>Next.js & Cloud Analytics Platform</p>
+                    </div>
+                </a>
+                <!-- Project 3 -->
+                <a href="https://yourlink3.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400" class="project-img" alt="P3">
+                    <div class="project-info">
+                        <h4>Crypto Wallet UI</h4>
+                        <p>Secure Interface & Web3 Logic</p>
+                    </div>
+                </a>
+                <!-- Project 4 -->
+                <a href="https://yourlink4.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=400" class="project-img" alt="P4">
+                    <div class="project-info">
+                        <h4>Estate Nexus</h4>
+                        <p>Real Estate Portal with Map Integration</p>
+                    </div>
+                </a>
+                <!-- Project 5 -->
+                <a href="https://yourlink5.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19251cd7?auto=format&fit=crop&w=400" class="project-img" alt="P5">
+                    <div class="project-info">
+                        <h4>Velocity CRM</h4>
+                        <p>Enterprise Resource Planning Tool</p>
+                    </div>
+                </a>
+                <!-- Project 6 -->
+                <a href="https://yourlink6.com" target="_blank" class="project-item">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=400" class="project-img" alt="P6">
+                    <div class="project-info">
+                        <h4>Zenith Blog</h4>
+                        <p>Modern WordPress Headless CMS</p>
+                    </div>
+                </a>
+                
+                <!-- DUPLICATE FOR INFINITE LOOP -->
+                <div class="project-item"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400" class="project-img">
+                    <div class="project-info"><h4>Amada Perfumes</h4><p>Luxury E-commerce & Brand Identity</p></div></div>
+                <div class="project-item"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400" class="project-img">
+                    <div class="project-info"><h4>SaaS Dashboard</h4><p>Next.js & Cloud Analytics Platform</p></div></div>
+                <div class="project-item"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400" class="project-img">
+                    <div class="project-info"><h4>Crypto Wallet UI</h4><p>Secure Interface & Web3 Logic</p></div></div>
+                <div class="project-item"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=400" class="project-img">
+                    <div class="project-info"><h4>Estate Nexus</h4><p>Real Estate Portal with Map Integration</p></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="faq-section" style="padding: 80px 20px; background: #080808;">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h2 style="color: var(--thunder-yellow); font-size: 2.5rem; margin-bottom: 40px; text-align: center; text-transform: uppercase; letter-spacing: 2px;">
+            Common Inquiries
+        </h2>
+
+        <div class="faq-container">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What is your typical project timeline?</span>
+                    <i class="arrow-icon">+</i>
+                </button>
+                <div class="faq-answer">
+                    <p>Depending on the complexity, a standard high-end landing page takes 1-2 weeks, while full e-commerce stores  take 3-5 weeks from strategy to deployment.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Do you provide custom UI/UX design or use templates?</span>
+                    <i class="arrow-icon">+</i>
+                </button>
+                <div class="faq-answer">
+                    <p>I specialize in custom-web solutions. Every pixel is placed with intent to ensure your brand feels unique, luxury-oriented, and high-performance.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Will my website be mobile-responsive?</span>
+                    <i class="arrow-icon">+</i>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. Performance and responsiveness are non-negotiable. Your site will be optimized for everything from 4K monitors to the latest smartphones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="testimonials-section" style="padding: 100px 0; background: #050505; overflow: hidden;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="color: var(--thunder-yellow); font-size: 2.2rem; letter-spacing: 3px; text-transform: uppercase;">What Clients Say</h2>
+        <div style="width: 50px; height: 2px; background: var(--thunder-yellow); margin: 15px auto;"></div>
+    </div>
+
+    <!-- Testimonial Slider Container -->
+    <div class="testimonial-wrapper">
+        <div class="testimonial-track">
+            <!-- Card 1 -->
+            <div class="t-card">
+                <div class="quote-icon">"</div>
+                <p class="t-text">Minimalist design transformed our brand identity. The luxury feel he brought to Amada Perfumes is unmatched.</p>
+                <div class="t-author">
+                    <span class="t-name">Creative Manager</span>
+                    <span class="t-brand">Amada Perfumes</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="t-card">
+                <div class="quote-icon">"</div>
+                <p class="t-text">His discipline and consistency are rare. He handled our WordPress store migration with zero downtime and perfect SEO.</p>
+                <div class="t-author">
+                    <span class="t-name">Project Lead</span>
+                    <span class="t-brand">Velocity CRM</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="t-card">
+                <div class="quote-icon">"</div>
+                <p class="t-text">The landing page he developed is not just a website; it's a high-performance sales machine. Highly professional.</p>
+                <div class="t-author">
+                    <span class="t-name">Store Owner</span>
+                    <span class="t-brand">Global E-com</span>
+                </div>
+            </div>
+
+            <!-- Duplicate Cards for Seamless Loop -->
+            <div class="t-card">
+                <div class="quote-icon">"</div>
+                <p class="t-text"> Minimalist design transformed our brand identity. The luxury feel he brought to Amada Perfumes is unmatched.</p>
+                <div class="t-author">
+                    <span class="t-name">Creative Manager</span>
+                    <span class="t-brand">Amada Perfumes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="contact-section" style="padding: 100px 20px; background: #080808; color: #fff;">
+    <div class="contact-container" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px;">
+        
+        <!-- Left Side: Connectivity & Philosophy -->
+        <div class="contact-info">
+            <h2 style="color: var(--thunder-yellow); font-size: 2.5rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px;">
+                Let's Build <br> Something Great.
+            </h2>
+            <p style="color: #aaa; line-height: 1.8; margin-bottom: 40px; font-size: 1.1rem;">
+                Ready to turn your luxury brand vision into a high-performance digital reality? Whether it's a full-stack project or a design consultation, I'm just a message away.
+            </p>
+            
+            <div class="info-item" style="margin-bottom: 25px;">
+                <span style="display: block; color: var(--thunder-yellow); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Email Me</span>
+                <a href="devhamad19@gmail.com" style="color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 500;">devhamad19@gmail.com</a>
+            </div>
+
+            <div class="info-item">
+                <span style="display: block; color: var(--thunder-yellow); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Location</span>
+                <p style="color: #fff; font-size: 1.2rem; margin: 5px 0;">Available Worldwide / Remote</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Interactive Form -->
+        <div class="contact-form-wrapper">
+            <form id="portfolio-form" class="luxury-form">
+                <div class="input-group">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" required placeholder=" " rows="4"></textarea>
+                    <label for="message">Project Details</label>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Send Message</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634L21.044 2.32c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path></svg>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<footer class="main-footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <h2 class="f-logo">Hamad<span>Ullah</span></h2>
+            <p>Engineering high-end digital experiences with discipline and precision.</p>
+        </div>
+        
+        <div class="footer-links">
+            <div class="link-group">
+                <h4>Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="link-group">
+                <h4>Connect</h4>
+                <div class="f-social-icons">
+                    <a href="#" class="s-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="s-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="s-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Absal Khan. All Rights Reserved. | <span class="motto">Discipline > Motivation</span></p>
+        <button id="scroll-to-top" class="scroll-btn">↑</button>
+    </div>
+</footer>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // TOP SLIDER
+        const allSlides = document.querySelectorAll('.slide');
+        const dotsWrapper = document.getElementById('dotsWrapper');
+        let index = 0;
+
+        allSlides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('s-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => showSlide(i);
+            dotsWrapper.appendChild(dot);
+        });
+
+        const allDots = document.querySelectorAll('.s-dot');
+        function showSlide(n) {
+            if (allSlides.length === 0) return;
+            allSlides[index].classList.remove('active');
+            allDots[index].classList.remove('active');
+            index = (n + allSlides.length) % allSlides.length;
+            allSlides[index].classList.add('active');
+            allDots[index].classList.add('active');
+        }
+        setInterval(() => showSlide(index + 1), 4000);
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+
+// Menu toggle karne ke liye
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+});
+
+// Jab kisi link par click ho to menu band ho jaye
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+    });
+});
+        // SERVICE CAROUSEL
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: { delay: 3000, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 3, spaceBetween: 30 },
+            }
+        });
+
+        // Intersection Observer for Value Added Features
+        const featObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-start');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        if(document.querySelector('#features-showcase')) {
+            featObserver.observe(document.querySelector('#features-showcase'));
+        }
+        document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+        const faqItem = button.parentElement;
+        
+        // Close other open FAQ items (Optional)
+        document.querySelectorAll('.faq-item').forEach(item => {
+            if (item !== faqItem) {
+                item.classList.remove('active');
+            }
+        });
+
+        // Toggle current item
+        faqItem.classList.toggle('active');
+    });
+});
+document.getElementById('portfolio-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Yahan aap EmailJS ya koi aur service use kar sakte hain
+    const btn = this.querySelector('.submit-btn');
+    btn.innerHTML = '<span>Sent Successfully!</span>';
+    btn.style.background = '#4CAF50';
+    btn.style.color = '#fff';
+
+    // Reset form after 3 seconds
+    setTimeout(() => {
+        this.reset();
+        btn.innerHTML = '<span>Send Message</span> <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634L21.044 2.32c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path></svg>';
+        btn.style.background = 'var(--thunder-yellow)';
+        btn.style.color = '#000';
+    }, 3000);
+});
+document.getElementById('scroll-to-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+    </script>
+</body>
+</html>
